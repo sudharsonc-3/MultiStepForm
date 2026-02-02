@@ -1,0 +1,241 @@
+.multi-step-form-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.multi-step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--modus-text-secondary, #6a6e79);
+}
+
+.step-container {
+  min-height: 200px;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-field.full-width {
+  flex: 100%;
+  min-width: 100%;
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--modus-border-color, #e0e1e9);
+}
+
+/* Review Step Styles */
+.review-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.review-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.review-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.review-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--modus-text-secondary, #6a6e79);
+  text-transform: uppercase;
+}
+
+.review-value {
+  font-size: 0.9375rem;
+  color: var(--modus-text-primary, #252a2e);
+}
+
+.preferences-section {
+  padding-top: 0.5rem;
+}
+
+/* File Upload Section */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.file-dropzone-container {
+  margin: 0.5rem 0;
+}
+
+/* Style the dropzone content with rounded corners */
+.file-dropzone-container .dropzone-content,
+modus-wc-file-dropzone .dropzone-content,
+.rounded-dropzone .dropzone-content {
+  border-radius: 40px !important;
+}
+
+modus-wc-file-dropzone.rounded-dropzone {
+  --modus-file-dropzone-border-radius: 40px;
+}
+
+.uploaded-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.files-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--modus-wc-color-base-100, #f1f1f6);
+  border-radius: 6px;
+  border: 1px solid var(--modus-wc-color-base-200, #e0e1e9);
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.file-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--modus-text-primary, #252a2e);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  font-size: 0.75rem;
+  color: var(--modus-text-secondary, #6a6e79);
+}
+
+/* Review Files */
+.review-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.review-file-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--modus-wc-color-base-100, #f1f1f6);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  color: var(--modus-text-primary, #252a2e);
+}
+
+/* Submit confirmation modal footer */
+.submit-modal-footer {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+/* Success State */
+.success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.success-content p {
+  color: var(--modus-text-secondary, #6a6e79);
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-field {
+    min-width: 100%;
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation-buttons {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .navigation-buttons modus-wc-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,243 @@
+/* Audio Recorder - ChatGPT Style Minimalistic Design */
+
+/* CSS Custom Properties for Theming */
+.audio-recorder {
+  --audio-recorder-bg: #ffffff;
+  --audio-recorder-radius: 24px;
+  --audio-recorder-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --audio-recorder-text: #6b7280;
+  --audio-recorder-timer: #1f2937;
+  --audio-recorder-danger: #ef4444;
+  --audio-recorder-danger-bg: rgba(239, 68, 68, 0.1);
+  --audio-recorder-primary: #0d6efd;
+  --audio-recorder-cancel-bg: rgba(0, 0, 0, 0.08);
+  --audio-recorder-cancel-hover: rgba(0, 0, 0, 0.12);
+  --audio-recorder-level-bar: #9ca3af;
+  --audio-recorder-level-bar-active: #374151;
+}
+
+/* Base Container */
+.audio-recorder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px 12px;
+  background: var(--audio-recorder-bg);
+  border-radius: var(--audio-recorder-radius);
+  box-shadow: var(--audio-recorder-shadow);
+  min-width: 280px;
+  max-width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header: Cancel, Timer, Levels */
+.audio-recorder__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+/* Cancel Button (X) */
+.audio-recorder__cancel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--audio-recorder-cancel-bg);
+  color: var(--audio-recorder-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.audio-recorder__cancel:hover {
+  background: var(--audio-recorder-cancel-hover);
+}
+
+.audio-recorder__cancel:focus {
+  outline: 2px solid var(--audio-recorder-primary);
+  outline-offset: 2px;
+}
+
+/* Timer Display */
+.audio-recorder__timer {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--audio-recorder-timer);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* Audio Level Bars */
+.audio-recorder__levels {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.audio-recorder__level-bar {
+  width: 3px;
+  min-height: 4px;
+  max-height: 20px;
+  background: var(--audio-recorder-level-bar-active);
+  border-radius: 2px;
+  transition: height 0.08s ease-out;
+}
+
+/* Main Content Area */
+.audio-recorder__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+}
+
+/* Stop Button */
+.audio-recorder__stop-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 24px;
+  background: var(--audio-recorder-danger-bg);
+  color: var(--audio-recorder-danger);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.audio-recorder__stop-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.audio-recorder__stop-btn:focus {
+  outline: 2px solid var(--audio-recorder-danger);
+  outline-offset: 2px;
+}
+
+/* Stop Icon (Red Square) */
+.audio-recorder__stop-icon {
+  width: 12px;
+  height: 12px;
+  background: var(--audio-recorder-danger);
+  border-radius: 2px;
+}
+
+/* Actions (Resume & Send) */
+.audio-recorder__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Button Content with Icon */
+.audio-recorder__btn-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.audio-recorder__btn-content svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Helper Text */
+.audio-recorder__helper {
+  margin: 0;
+  font-size: 12px;
+  color: var(--audio-recorder-text);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Recording Animation - Pulsing glow on stop button */
+.audio-recorder__stop-btn {
+  animation: recording-pulse 2s ease-in-out infinite;
+}
+
+@keyframes recording-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+/* Audio Level Animation */
+.audio-recorder__level-bar {
+  animation: level-idle 1.5s ease-in-out infinite;
+}
+
+.audio-recorder__level-bar:nth-child(1) { animation-delay: 0s; }
+.audio-recorder__level-bar:nth-child(2) { animation-delay: 0.2s; }
+.audio-recorder__level-bar:nth-child(3) { animation-delay: 0.4s; }
+.audio-recorder__level-bar:nth-child(4) { animation-delay: 0.6s; }
+.audio-recorder__level-bar:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes level-idle {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 360px) {
+  .audio-recorder {
+    min-width: 260px;
+    padding: 14px 16px 10px;
+  }
+
+  .audio-recorder__timer {
+    font-size: 14px;
+  }
+
+  .audio-recorder__stop-btn {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+}
+
+/* Dark Mode Support via CSS Variables Override */
+@media (prefers-color-scheme: dark) {
+  .audio-recorder {
+    --audio-recorder-bg: #1f2937;
+    --audio-recorder-text: #9ca3af;
+    --audio-recorder-timer: #f3f4f6;
+    --audio-recorder-cancel-bg: rgba(255, 255, 255, 0.1);
+    --audio-recorder-cancel-hover: rgba(255, 255, 255, 0.15);
+    --audio-recorder-level-bar: #6b7280;
+    --audio-recorder-level-bar-active: #d1d5db;
+    --audio-recorder-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Modus Button Overrides for consistent styling */
+.audio-recorder__actions modus-wc-button {
+  --modus-wc-button-border-radius: 24px;
+}
+
+.audio-recorder__actions modus-wc-button::part(button) {
+  border-radius: 24px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
